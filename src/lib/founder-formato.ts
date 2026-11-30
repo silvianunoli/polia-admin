@@ -43,7 +43,9 @@ export function formatarNumero(valor: number | null | undefined): string {
 
 export const NOME_PLANO: Record<string, string> = {
   beta: "Lançamento",
-  confere: "Grátis",
+  // Sem plano desde 30/11/2026 (PAY-57): o Grátis acabou e a conta fica travada.
+  confere: "Sem plano (ex-Grátis)",
+  vitrine: "Vitrine",
   controle: "Premium",
   projete: "Pro",
   cancelada: "Cancelada",

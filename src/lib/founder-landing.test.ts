@@ -14,7 +14,7 @@ describe("porLanding", () => {
       origem: "landing-b",
       cadastros: 2,
       compras: 2,
-      receitaCentavos: 2990 + 47900,
+      receitaCentavos: 3990 + 69900,
     });
     expect(linhas[1]).toEqual({
       origem: "landing-a",
@@ -30,7 +30,7 @@ describe("porLanding", () => {
       [{ plano: "projete_mensal" }],
     );
     expect(linhas.map((l) => l.origem)).toEqual(["home", SEM_ORIGEM]);
-    expect(linhas[1]).toMatchObject({ cadastros: 3, compras: 1, receitaCentavos: 4790 });
+    expect(linhas[1]).toMatchObject({ cadastros: 3, compras: 1, receitaCentavos: 6990 });
   });
 
   it("plano desconhecido conta a compra mas não inventa receita", () => {

@@ -70,7 +70,7 @@ export interface CampanhaDisponivel {
   ultimoCadastro: string;
 }
 
-const PLANOS_PAGOS = new Set(["controle", "projete"]); // Premium e Pro
+const PLANOS_PAGOS = new Set(["vitrine", "controle", "projete"]); // Vitrine, Premium e Pro
 
 /**
  * Assinante = plano Premium ou Pro hoje, FORA quem está no teste de 7 dias do

@@ -58,7 +58,10 @@ const STATUS_META: Record<StatusKey, { label: string; className: string }> = {
 // Nomes visíveis desde 14/09/2026 (Grátis/Premium/Pro) — a chave interna
 // confere/controle/projete continua em profiles.plano, nunca exibir crua.
 const PLANO_LABEL: Record<string, string> = {
-  confere: "Grátis",
+  // PAY-57 (30/11/2026): o Grátis acabou; 'confere' é conta sem plano, travada.
+  confere: "Sem plano",
+  vitrine: "Vitrine",
+  cancelada: "Cancelada",
   controle: "Premium",
   projete: "Pro",
   beta: "Beta",

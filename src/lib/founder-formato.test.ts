@@ -87,7 +87,8 @@ describe("nomePlano", () => {
   // Os nomes visíveis mudaram em 14/09/2026 e a chave interna ficou. Se
   // alguém "corrigir" o mapa de volta, o office mostra plano que não existe.
   it.each([
-    ["confere", "Grátis"],
+    ["confere", "Sem plano (ex-Grátis)"],
+    ["vitrine", "Vitrine"],
     ["controle", "Premium"],
     ["projete", "Pro"],
     ["beta", "Lançamento"],
