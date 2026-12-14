@@ -22,7 +22,7 @@ export const PLANOS_CONVITE: {
 }[] = [
   {
     valor: "confere",
-    explicacao: "Planejamento, Aimer, Metas e o teto do plano gratuito.",
+    explicacao: "Planejamento, Poly, Metas e o teto do plano gratuito.",
     nomeNoEmail: "plano Grátis",
   },
   {
@@ -32,7 +32,7 @@ export const PLANOS_CONVITE: {
   },
   {
     valor: "projete",
-    explicacao: "Tudo do Premium, mais Raio-x, Projeção e Plano de conteúdo.",
+    explicacao: "Tudo do Premium, mais Projeção e Plano de conteúdo.",
     nomeNoEmail: "plano Pro",
   },
   {
