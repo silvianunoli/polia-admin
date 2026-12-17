@@ -75,7 +75,7 @@ describe("rotuloPlano", () => {
 
   it("sem teste, nome normal do plano", () => {
     expect(rotuloPlano("projete", null)).toBe("Pro");
-    expect(rotuloPlano("confere")).toBe("Grátis");
+    expect(rotuloPlano("confere")).toBe("Sem plano (ex-Grátis)");
   });
 
   it("plano mudado à mão no meio do teste mostra o plano real", () => {

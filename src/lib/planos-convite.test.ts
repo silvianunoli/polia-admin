@@ -27,8 +27,9 @@ describe("PLANOS_CONVITE", () => {
 
   it("o nome no e-mail bate com o rótulo visível do Founder (NOME_PLANO)", () => {
     // Duas fontes pro mesmo nome é convite pra divergir. Aqui a gente prende
-    // uma na outra.
-    for (const valor of ["confere", "controle", "projete"] as const) {
+    // uma na outra. "confere" fica de fora desde o PAY-57: o rótulo do Founder
+    // virou "Sem plano (ex-Grátis)", que é nome interno e não vai em e-mail.
+    for (const valor of ["controle", "projete"] as const) {
       const plano = PLANOS_CONVITE.find((p) => p.valor === valor)!;
       expect(plano.nomeNoEmail).toBe(`plano ${NOME_PLANO[valor]}`);
     }
