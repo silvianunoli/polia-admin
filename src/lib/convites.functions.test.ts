@@ -110,7 +110,7 @@ describe("criarConvite", () => {
   it("bloqueia quem não é admin antes de tocar na tabela", async () => {
     admin(false);
     await expect(
-      criar({ data: { email: "ana@exemplo.com", plano: "confere", is_admin: false } }),
+      criar({ data: { email: "ana@exemplo.com", plano: "controle", is_admin: false } }),
     ).rejects.toThrow("Forbidden");
     expect(args("convites_cadastro", "insert")).toEqual([]);
   });
@@ -120,7 +120,7 @@ describe("criarConvite", () => {
       criar({ data: { email: "ana@exemplo.com", plano: "comeco", is_admin: false } }),
     ).rejects.toThrow();
     await expect(
-      criar({ data: { email: "nao-e-email", plano: "confere", is_admin: false } }),
+      criar({ data: { email: "nao-e-email", plano: "controle", is_admin: false } }),
     ).rejects.toThrow();
     expect(chamadas).toHaveLength(0);
   });
@@ -158,13 +158,13 @@ describe("criarConvite", () => {
     admin();
     enfileirar("convites_cadastro", { error: { code: "23505" } });
     await expect(
-      criar({ data: { email: "ana@exemplo.com", plano: "confere", is_admin: false } }),
+      criar({ data: { email: "ana@exemplo.com", plano: "controle", is_admin: false } }),
     ).rejects.toThrow("Esse e-mail já tem convite.");
 
     admin();
     enfileirar("convites_cadastro", { error: { code: "XX" } });
     await expect(
-      criar({ data: { email: "ana@exemplo.com", plano: "confere", is_admin: false } }),
+      criar({ data: { email: "ana@exemplo.com", plano: "controle", is_admin: false } }),
     ).rejects.toThrow("Falha ao criar convite.");
     expect(logAcaoAdminServer).not.toHaveBeenCalled();
   });
@@ -217,11 +217,9 @@ describe("enviarConvite", () => {
   const data = { email: "ana@exemplo.com" };
 
   it.each([
-    ["confere", "plano Grátis"],
     ["controle", "plano Premium"],
     ["projete", "plano Pro"],
     ["beta", "acesso completo"],
-    [null, "plano Grátis"],
   ])("plano %s chega no e-mail como '%s'", async (plano, nome) => {
     admin();
     enfileirar("convites_cadastro", { data: { usado_em: null, plano } }, { error: null });
@@ -236,6 +234,17 @@ describe("enviarConvite", () => {
     expect(envio.text).toContain(nome);
     expect(envio.html).toContain(nome);
   });
+
+  it.each(["confere", null])(
+    "convite sem plano (%s): pede pra escolher e não envia",
+    async (plano) => {
+      admin();
+      enfileirar("convites_cadastro", { data: { usado_em: null, plano } });
+      await expect(enviar({ data })).rejects.toThrow("sem plano");
+      expect(enviarEmailResend).not.toHaveBeenCalled();
+      expect(args("convites_cadastro", "update")).toEqual([]);
+    },
+  );
 
   it("o e-mail nunca cita chave interna, nome morto de plano ou acesso de admin", async () => {
     admin();
@@ -256,7 +265,7 @@ describe("enviarConvite", () => {
     admin();
     enfileirar(
       "convites_cadastro",
-      { data: { usado_em: null, plano: "confere" } },
+      { data: { usado_em: null, plano: "controle" } },
       { error: null },
     );
     await enviar({ data: { email: "ana+teste@exemplo.com" } });
@@ -270,7 +279,7 @@ describe("enviarConvite", () => {
     admin();
     enfileirar(
       "convites_cadastro",
-      { data: { usado_em: null, plano: "confere" } },
+      { data: { usado_em: null, plano: "controle" } },
       { error: null },
     );
     await enviar({ data });
@@ -283,7 +292,7 @@ describe("enviarConvite", () => {
     // Marcar "enviado" sem enviar foi exatamente o bug das boas-vindas do
     // produto (memória "só marca com envio confirmado").
     admin();
-    enfileirar("convites_cadastro", { data: { usado_em: null, plano: "confere" } });
+    enfileirar("convites_cadastro", { data: { usado_em: null, plano: "controle" } });
     enviarEmailResend.mockResolvedValue(false);
     await expect(enviar({ data })).rejects.toThrow("Não consegui enviar o convite agora");
     expect(args("convites_cadastro", "update")).toEqual([]);
@@ -293,7 +302,7 @@ describe("enviarConvite", () => {
   it("convite já usado ou inexistente: não envia nada", async () => {
     admin();
     enfileirar("convites_cadastro", {
-      data: { usado_em: "2026-09-01T00:00:00Z", plano: "confere" },
+      data: { usado_em: "2026-09-01T00:00:00Z", plano: "controle" },
     });
     await expect(enviar({ data })).rejects.toThrow("já criou a conta");
 

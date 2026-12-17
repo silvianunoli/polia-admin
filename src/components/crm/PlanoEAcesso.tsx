@@ -4,7 +4,7 @@ import { useConfirmacao } from "@/components/crm/Confirmar";
 import { toastErro, toastSucesso } from "@/lib/toast";
 import { nomePlano } from "@/lib/founder-formato";
 import { diaMesBRT, rotuloPlano } from "@/lib/teste-pro";
-import { PLANOS_CONVITE, type PlanoConvite } from "@/lib/planos-convite";
+import { PLANOS_DA_CONTA, type PlanoDaConta } from "@/lib/planos-convite";
 import {
   atualizarAcessoDaUsuaria,
   lerAcessoDaUsuaria,
@@ -24,7 +24,7 @@ const COBRANDO = new Set(["active", "trialing", "past_due"]);
 
 export function PlanoEAcesso({ userId, nome }: { userId: string; nome: string }) {
   const [atual, setAtual] = useState<AcessoDaUsuaria | null | undefined>(undefined);
-  const [plano, setPlano] = useState<PlanoConvite>("confere");
+  const [plano, setPlano] = useState<PlanoDaConta>("confere");
   const [isAdmin, setIsAdmin] = useState(false);
   const [souEu, setSouEu] = useState(false);
   const [salvando, setSalvando] = useState(false);
@@ -34,8 +34,8 @@ export function PlanoEAcesso({ userId, nome }: { userId: string; nome: string })
     try {
       const acesso = await lerAcessoDaUsuaria({ data: { userId } });
       setAtual(acesso);
-      const valido = PLANOS_CONVITE.some((p) => p.valor === acesso.plano);
-      setPlano(valido ? (acesso.plano as PlanoConvite) : "confere");
+      const valido = PLANOS_DA_CONTA.some((p) => p.valor === acesso.plano);
+      setPlano(valido ? (acesso.plano as PlanoDaConta) : "confere");
       setIsAdmin(acesso.is_admin);
     } catch {
       setAtual(null);
@@ -127,11 +127,11 @@ export function PlanoEAcesso({ userId, nome }: { userId: string; nome: string })
           </span>
           <select
             value={plano}
-            onChange={(e) => setPlano(e.target.value as PlanoConvite)}
+            onChange={(e) => setPlano(e.target.value as PlanoDaConta)}
             disabled={salvando}
             className={inputClass}
           >
-            {PLANOS_CONVITE.map((p) => (
+            {PLANOS_DA_CONTA.map((p) => (
               <option key={p.valor} value={p.valor}>
                 {nomePlano(p.valor)}
               </option>
@@ -144,7 +144,7 @@ export function PlanoEAcesso({ userId, nome }: { userId: string; nome: string })
       </div>
 
       <p className="mt-2 font-sans text-[12px] text-[var(--muted)]">
-        {PLANOS_CONVITE.find((p) => p.valor === plano)?.explicacao}
+        {PLANOS_DA_CONTA.find((p) => p.valor === plano)?.explicacao}
       </p>
 
       <label className="mt-4 flex cursor-pointer items-start gap-2.5">

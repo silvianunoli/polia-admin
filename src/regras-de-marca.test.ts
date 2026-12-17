@@ -166,11 +166,12 @@ describe("nomes de plano no office inteiro", () => {
     expect(achados).toEqual([]);
   });
 
-  it("o convite por e-mail fala em Grátis, Premium e Pro", () => {
+  it("o convite por e-mail fala em Premium e Pro, nunca em Grátis", () => {
     const convite = TEXTOS.filter((t) => t.arquivo === "src/lib/planos-convite.ts").map(
       (t) => t.texto,
     );
-    for (const nome of ["Grátis", "Premium", "Pro"]) {
+    expect(convite.filter((t) => /\bplano Grátis\b/i.test(t))).toEqual([]);
+    for (const nome of ["Premium", "Pro"]) {
       expect(
         convite.some((t) => new RegExp(`\\b${nome}\\b`).test(t)),
         `plano ${nome}`,

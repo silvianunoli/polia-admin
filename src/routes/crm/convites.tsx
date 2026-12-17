@@ -15,7 +15,7 @@ import {
 } from "@/lib/convites.functions";
 
 // Antes de 21/09/2026 esta tela era uma aba dentro de /crm/usuarias e liberava
-// só o e-mail: toda conta nascia no plano Grátis, sem admin, e mudar isso
+// só o e-mail: toda conta nascia no plano Grátis (que não existe mais), sem admin, e mudar isso
 // exigia SQL na mão. Virou rota própria quando passou a decidir o tipo de
 // acesso — e saiu de lá pra não existirem duas telas escrevendo na mesma
 // tabela, que é como uma delas fica velha sem ninguém notar.
@@ -33,11 +33,14 @@ const thClass =
   "px-5 py-3 text-left font-sans text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--muted)]";
 const tdMuted = "px-5 py-3 font-sans text-[13px] text-[var(--muted)]";
 
+// Convite antigo pode estar no 'confere' (sem plano), que não se libera mais.
+const temPlano = (plano: string) => PLANOS_CONVITE.some((p) => p.valor === plano);
+
 function CrmConvites() {
   const [convites, setConvites] = useState<ConviteListItem[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [novoEmail, setNovoEmail] = useState("");
-  const [novoPlano, setNovoPlano] = useState<PlanoConvite>("confere");
+  const [novoPlano, setNovoPlano] = useState<PlanoConvite>("controle");
   const [novoAdmin, setNovoAdmin] = useState(false);
   const [criando, setCriando] = useState(false);
   const [salvando, setSalvando] = useState<string | null>(null);
@@ -88,7 +91,7 @@ function CrmConvites() {
     try {
       await criarConvite({ data: { email, plano: novoPlano, is_admin: novoAdmin } });
       setNovoEmail("");
-      setNovoPlano("confere");
+      setNovoPlano("controle");
       setNovoAdmin(false);
       toastSucesso("Convite criado. Agora manda o e-mail pra ela.");
       carregar();
@@ -283,6 +286,11 @@ function CrmConvites() {
                           aria-label={`Plano do convite de ${c.email}`}
                           className="rounded-lg border border-[var(--line)] bg-white px-2.5 py-1.5 font-sans text-[13px] text-[var(--ink)] focus:border-[var(--secondary)] focus:outline-none disabled:opacity-50"
                         >
+                          {!temPlano(c.plano) && (
+                            <option value={c.plano} disabled>
+                              Sem plano: escolha um
+                            </option>
+                          )}
                           {PLANOS_CONVITE.map((p) => (
                             <option key={p.valor} value={p.valor}>
                               {nomePlano(p.valor)}
@@ -293,7 +301,7 @@ function CrmConvites() {
                           <input
                             type="checkbox"
                             checked={c.is_admin}
-                            disabled={ocupado}
+                            disabled={ocupado || !temPlano(c.plano)}
                             onChange={(e) =>
                               handleMudarAcesso(c.email, c.plano as PlanoConvite, e.target.checked)
                             }

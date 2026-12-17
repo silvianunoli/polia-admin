@@ -9,9 +9,12 @@
 // ordem, a explicação e o nome que vai no e-mail.
 //
 // 'cancelada' NÃO entra: não é plano que se libera, é o estado em que o webhook
-// do Stripe deixa quem cancelou.
+// do Stripe deixa quem cancelou. 'confere' (o antigo Grátis) também saiu do
+// convite em 17/12/2026: desde o PAY-57 a conta sem plano nasce travada. Ele só
+// existe em PLANOS_DA_CONTA, pra mudar quem já tem conta.
 
-export type PlanoConvite = "confere" | "controle" | "projete" | "beta";
+export type PlanoConvite = "controle" | "projete" | "beta";
+export type PlanoDaConta = "confere" | PlanoConvite;
 
 export const PLANOS_CONVITE: {
   valor: PlanoConvite;
@@ -20,11 +23,6 @@ export const PLANOS_CONVITE: {
    *  fora da Pólia — "Lançamento" não diz nada pra ela. */
   nomeNoEmail: string;
 }[] = [
-  {
-    valor: "confere",
-    explicacao: "Planejamento, Poly, Metas e o teto do plano gratuito.",
-    nomeNoEmail: "plano Grátis",
-  },
   {
     valor: "controle",
     explicacao: "Preço sem limite, Financeiro, Clientes e Calendário.",
@@ -40,4 +38,10 @@ export const PLANOS_CONVITE: {
     explicacao: "Acesso total, sem cota e sem cadeado. É o que as contas de teste usam.",
     nomeNoEmail: "acesso completo",
   },
+];
+
+/** As opções de "Plano e acesso" na ficha de quem já tem conta. */
+export const PLANOS_DA_CONTA: { valor: PlanoDaConta; explicacao: string }[] = [
+  { valor: "confere", explicacao: "Sem plano: a conta fica travada até assinar." },
+  ...PLANOS_CONVITE,
 ];

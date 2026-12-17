@@ -210,7 +210,12 @@ export const enviarConvite = createServerFn({ method: "POST" })
     // recebe isso cria a conta do mesmo jeito, e anunciar poder de admin num
     // e-mail não ajuda ninguém.
     const plano = (convite as { plano?: string }).plano ?? "confere";
-    const nome = PLANOS_CONVITE.find((p) => p.valor === plano)?.nomeNoEmail ?? "Grátis";
+    const nome = PLANOS_CONVITE.find((p) => p.valor === plano)?.nomeNoEmail;
+    if (!nome) {
+      throw new Error(
+        "Esse convite está sem plano. Escolha um na coluna Acesso antes de mandar o e-mail.",
+      );
+    }
 
     const link = `${SITE_URL}/auth/cadastro?email=${encodeURIComponent(data.email)}`;
     const enviado = await enviarEmailResend({

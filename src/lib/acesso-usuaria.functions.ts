@@ -3,7 +3,7 @@ import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { logAcaoAdminServer } from "@/lib/audit-log.server";
-import { PLANOS_CONVITE, type PlanoConvite } from "@/lib/planos-convite";
+import { PLANOS_DA_CONTA, type PlanoDaConta } from "@/lib/planos-convite";
 import { stripeClient } from "@/lib/stripe.functions";
 import { testesAbertos } from "@/lib/teste-pro.server";
 
@@ -21,7 +21,7 @@ import { testesAbertos } from "@/lib/teste-pro.server";
 const idInput = z.object({ userId: z.string().uuid() });
 
 const acessoInput = idInput.extend({
-  plano: z.enum(PLANOS_CONVITE.map((p) => p.valor) as [PlanoConvite, ...PlanoConvite[]]),
+  plano: z.enum(PLANOS_DA_CONTA.map((p) => p.valor) as [PlanoDaConta, ...PlanoDaConta[]]),
   is_admin: z.boolean(),
 });
 
