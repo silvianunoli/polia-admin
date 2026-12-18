@@ -13,10 +13,10 @@ export const SEM_ORIGEM = "sem origem";
 
 // Valor cobrado por chave de plano, em centavos. Mesmo valor de
 // polia-app/src/lib/planos.ts (TIERS_PAGOS): se o preço mudar lá, muda aqui.
-// Atualizado em 30/11/2026 (PAY-57): Vitrine 19,90/199, Premium 39,90/399, Pro 69,90/699.
+// Atualizado em 17/12/2026 (PAY-64): Vitrine 14,90/119,90, Premium 39,90/399, Pro 69,90/699.
 const CENTAVOS_POR_PLANO: Record<string, number> = {
-  vitrine_mensal: 1990,
-  vitrine_anual: 19900,
+  vitrine_mensal: 1490,
+  vitrine_anual: 11990,
   controle_mensal: 3990,
   controle_anual: 39900,
   projete_mensal: 6990,
