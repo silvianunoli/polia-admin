@@ -30,6 +30,7 @@ import { Route as LogsRouteImport } from './routes/logs'
 import { Route as LojaRouteImport } from './routes/loja'
 import { Route as ManualDaMarcaRouteImport } from './routes/manual-da-marca'
 import { Route as NegocioRouteImport } from './routes/negocio'
+import { Route as NotasFiscaisRouteImport } from './routes/notas-fiscais'
 import { Route as NumerosRouteImport } from './routes/numeros'
 import { Route as PainelRouteImport } from './routes/painel'
 import { Route as QualidadeRouteImport } from './routes/qualidade'
@@ -212,6 +213,11 @@ const ManualDaMarcaRoute = ManualDaMarcaRouteImport.update({
 const NegocioRoute = NegocioRouteImport.update({
   id: '/negocio',
   path: '/negocio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotasFiscaisRoute = NotasFiscaisRouteImport.update({
+  id: '/notas-fiscais',
+  path: '/notas-fiscais',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NumerosRoute = NumerosRouteImport.update({
@@ -643,6 +649,7 @@ export interface FileRoutesByFullPath {
   '/loja': typeof LojaRouteWithChildren
   '/manual-da-marca': typeof ManualDaMarcaRoute
   '/negocio': typeof NegocioRoute
+  '/notas-fiscais': typeof NotasFiscaisRoute
   '/numeros': typeof NumerosRoute
   '/painel': typeof PainelRoute
   '/qualidade': typeof QualidadeRoute
@@ -740,6 +747,7 @@ export interface FileRoutesByTo {
   '/logs': typeof LogsRoute
   '/manual-da-marca': typeof ManualDaMarcaRoute
   '/negocio': typeof NegocioRoute
+  '/notas-fiscais': typeof NotasFiscaisRoute
   '/numeros': typeof NumerosRoute
   '/painel': typeof PainelRoute
   '/qualidade': typeof QualidadeRoute
@@ -842,6 +850,7 @@ export interface FileRoutesById {
   '/loja': typeof LojaRouteWithChildren
   '/manual-da-marca': typeof ManualDaMarcaRoute
   '/negocio': typeof NegocioRoute
+  '/notas-fiscais': typeof NotasFiscaisRoute
   '/numeros': typeof NumerosRoute
   '/painel': typeof PainelRoute
   '/qualidade': typeof QualidadeRoute
@@ -945,6 +954,7 @@ export interface FileRouteTypes {
     | '/loja'
     | '/manual-da-marca'
     | '/negocio'
+    | '/notas-fiscais'
     | '/numeros'
     | '/painel'
     | '/qualidade'
@@ -1042,6 +1052,7 @@ export interface FileRouteTypes {
     | '/logs'
     | '/manual-da-marca'
     | '/negocio'
+    | '/notas-fiscais'
     | '/numeros'
     | '/painel'
     | '/qualidade'
@@ -1143,6 +1154,7 @@ export interface FileRouteTypes {
     | '/loja'
     | '/manual-da-marca'
     | '/negocio'
+    | '/notas-fiscais'
     | '/numeros'
     | '/painel'
     | '/qualidade'
@@ -1245,6 +1257,7 @@ export interface RootRouteChildren {
   LojaRoute: typeof LojaRouteWithChildren
   ManualDaMarcaRoute: typeof ManualDaMarcaRoute
   NegocioRoute: typeof NegocioRoute
+  NotasFiscaisRoute: typeof NotasFiscaisRoute
   NumerosRoute: typeof NumerosRoute
   PainelRoute: typeof PainelRoute
   QualidadeRoute: typeof QualidadeRoute
@@ -1409,6 +1422,13 @@ declare module '@tanstack/react-router' {
       path: '/negocio'
       fullPath: '/negocio'
       preLoaderRoute: typeof NegocioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notas-fiscais': {
+      id: '/notas-fiscais'
+      path: '/notas-fiscais'
+      fullPath: '/notas-fiscais'
+      preLoaderRoute: typeof NotasFiscaisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/numeros': {
@@ -2166,6 +2186,7 @@ const rootRouteChildren: RootRouteChildren = {
   LojaRoute: LojaRouteWithChildren,
   ManualDaMarcaRoute: ManualDaMarcaRoute,
   NegocioRoute: NegocioRoute,
+  NotasFiscaisRoute: NotasFiscaisRoute,
   NumerosRoute: NumerosRoute,
   PainelRoute: PainelRoute,
   QualidadeRoute: QualidadeRoute,

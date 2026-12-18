@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 const ITENS = [
   { to: "/governanca", label: "Governança" },
   { to: "/auditoria", label: "Auditoria" },
+  { to: "/notas-fiscais", label: "Notas fiscais" },
   { to: "/founder/features/flags", label: "Feature Flags" },
   { to: "/design-system", label: "Design System" },
 ] as const;

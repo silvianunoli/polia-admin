@@ -11,6 +11,7 @@ import {
   Mail,
   Newspaper,
   Radar,
+  Receipt,
   ShoppingBag,
   TrendingUp,
   Users,
@@ -51,6 +52,13 @@ const PRODUTOS: Produto[] = [
     descricao: "Tarefas do dia a dia, por pessoa e por área.",
     href: "/kanban",
     icone: Kanban,
+  },
+  {
+    grupo: "gestao",
+    nome: "Notas fiscais",
+    descricao: "Fila das notas pra emitir na Contajá e marcação do que já saiu.",
+    href: "/notas-fiscais",
+    icone: Receipt,
   },
   {
     grupo: "gestao",

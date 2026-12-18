@@ -25,6 +25,8 @@ const ACAO_LABEL: Record<string, string> = {
   criar_convite: "Liberou e-mail (convite)",
   remover_convite: "Removeu convite",
   resolver_chamado: "Resolveu chamado",
+  nota_fiscal_emitida: "Marcou nota como emitida",
+  nota_fiscal_cancelada: "Marcou nota como cancelada",
 };
 
 function AdminAuditoria() {
